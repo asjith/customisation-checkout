@@ -7,7 +7,8 @@ const Checkout = () => {
   const [customisations, setCustomisations] = useState(null);
   const [buttonText, setButtonText] = useState(null);
   const [backgroundColor, setBackgroundColor] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(null);
   const [error, setError] = useState({
     buttonText: null,
     backgroundColor: null
@@ -20,7 +21,7 @@ const Checkout = () => {
   }, []);
 
   useEffect(() => {
-    if (!buttonText && !backgroundColor) return;
+    if (buttonText === null || backgroundColor === null) return;
     validateForm();
     isBtnDisable();
   }, [buttonText, backgroundColor, customisations]);
@@ -28,11 +29,13 @@ const Checkout = () => {
   const fetchData = async () => {
     try {
       setIsLoading(true);
+      setFetchError(null);
       const data = await getMockResponse();
       setCustomisations(data.customisations);
       setButtonText(data.customisations.buttonText);
       setBackgroundColor(data.customisations.backgroundColor);
     } catch (error) {
+      setFetchError("Failed to fetch");
     } finally {
       setIsLoading(false);
     }
@@ -61,8 +64,8 @@ const Checkout = () => {
   };
 
   const validateBackgroundColor = () => {
-    if (!backgroundColor.startsWith("#") || backgroundColor.length <= 3) {
-      return "not a valid hex code";
+    if (!/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(backgroundColor)) {
+      return "not a valid hex code (Eg. #RGB or #RRGGBB)";
     }
     return null;
   };
@@ -101,6 +104,8 @@ const Checkout = () => {
   };
 
   if (isLoading) return <div>Loading...</div>;
+
+  if (fetchError) return <div>{fetchError}</div>;
 
   if (!customisations) return;
 
