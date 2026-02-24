@@ -1,0 +1,30 @@
+* {
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+.customisation-container {
+  display: flex;
+}
+
+.customisation-container > * {
+  width: 50%;
+  border: 1px solid black;
+  padding: 1rem;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.btn-preview {
+  width: 120px;
+  height: 25px;
+}
+
+.error {
+  font-size: small;
+  color: red;
+}
